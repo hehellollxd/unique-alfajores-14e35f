@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Knew It! Happy Birthday Smidha ❤️</title>
+  <style>
+    :root {
+      --primary: #ff4d6d;
+      --text: #590d22;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to bottom, #fff0f3, #ffe5ec);
+      color: var(--text);
+      padding: 30px 15px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    /* --- LOVE NOTE --- */
+    .note-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      margin-bottom: 30px;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    /* --- PURE CSS ANIMATED CELEBRATION STICKERS (REPLACES GIFS) --- */
+    .celebration-banner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .anim-card {
+      background: white;
+      width: 100%;
+      max-width: 260px;
+      height: 180px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(255, 77, 109, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #ffccd5;
+    }
+
+    .anim-emoji {
+      font-size: 3.5rem;
+      animation: bounceRotate 1.5s infinite alternate ease-in-out;
+    }
+
+    .anim-title {
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 10px;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .anim-sub {
+      font-size: 0.85rem;
+      color: #800f2f;
+      margin-top: 5px;
+    }
+
+    @keyframes bounceRotate {
+      0% { transform: translateY(0) scale(1) rotate(-5deg); }
+      100% { transform: translateY(-10px) scale(1.15) rotate(5deg); }
+    }
+
+    /* --- POLAROID SECTION --- */
+    .section-title {
+      font-size: 1.8rem;
+      margin: 30px 0 15px;
+      color: var(--primary);
+    }
+
+    .instruction {
+      font-size: 0.95rem;
+      color: #6c757d;
+      margin-bottom: 30px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      padding: 10px;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 15px 15px 40px 15px;
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Random subtle rotations for a realistic table layout */
+    .polaroid:nth-child(odd) { transform: rotate(-3deg); }
+    .polaroid:nth-child(even) { transform: rotate(3deg); }
+
+    .polaroid:hover {
+      transform: scale(1.05) rotate(0deg);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+    }
+
+    .polaroid-img-wrapper {
+      width: 100%;
+      height: 250px;
+      background: #f8f9fa;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(15px); /* Hidden initially */
+      transition: filter 0.5s ease, transform 0.5s ease;
+    }
+
+    .tap-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: rgba(255, 77, 109, 0.2);
+      color: white;
+      font-weight: bold;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+      transition: opacity 0.3s ease;
+    }
+
+    /* When Clicked / Revealed */
+    .polaroid.revealed img {
+      filter: blur(0);
+      transform: scale(1.02);
+    }
+
+    .polaroid.revealed .tap-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .caption {
+      margin-top: 15px;
+      font-weight: bold;
+      color: var(--text);
+    }
+
+    /* --- CAKE & CANDLE BLOWOUT CARD --- */
+    .cake-card {
+      cursor: default;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+    }
+
+    .cake-container {
+      width: 100%;
+      height: 250px;
+      background: #fff0f3;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      border-radius: 4px;
+    }
+
+    /* Pure CSS Cake & Candles */
+    .cake {
+      position: relative;
+      width: 120px;
+      height: 70px;
+      background: #ffb3c6;
+      border-radius: 10px 10px 0 0;
+      margin-top: 50px;
+      box-shadow: 0 4px 0 #fb6f92;
+    }
+
+    .cake::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 20px;
+      background: #fff;
+      border-radius: 10px 10px 10px 10px;
+    }
+
+    .candles-group {
+      position: absolute;
+      top: -35px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 12px;
+    }
+
+    .candle {
+      width: 8px;
+      height: 35px;
+      background: #ffd166;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .flame {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 16px;
+      background: #ff9e00;
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 10px #ffb703, 0 0 20px #ff4d6d;
+      animation: flicker 0.6s infinite alternate;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    /* Flame flicker animation */
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1); }
+      100% { transform: translateX(-50%) scale(1.1) rotate(2deg); }
+    }
+
+    /* When blown out */
+    .blown-out .flame {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-10px) scale(0);
+      animation: none;
+    }
+
+    /* Countdown Timer Display */
+    #timer-display {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--primary);
+      margin-bottom: 10px;
+      min-height: 30px;
+    }
+
+    .blow-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .blow-btn:hover {
+      background: #e63946;
+      transform: scale(1.05);
+    }
+
+    .blow-btn:disabled {
+      background: #adb5bd;
+      cursor: not-allowed;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- AUTOPLAY BACKGROUND MUSIC -->
+  <audio id="bg-music" autoplay loop>
+    <source src="bg_music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- HAPPY BIRTHDAY SONG FOR CANDLE BLOWOUT -->
+  <audio id="hbd-song">
+    <source src="happy_birthday.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <h1>I Knew You Would Say Yes! ❤️</h1>
+
+    <!-- WARM LOVELY NOTE -->
+    <div class="note-card">
+      <p>My Dearest Smidha,</p>
+      <br>
+      <p>Happy Birthday to the most amazing person in my life! Today is all about celebrating you—your smile, your kindness, and all the happiness you bring into my world. Thank you for being you. I hope this year brings you as much joy and love as you give to everyone around you.</p>
+      <br>
+      <p>With all my love,<br><strong>Prem 💕</strong></p>
+    </div>
+
+    <!-- PURE CSS ANIMATED CELEBRATION STICKERS (NO EXTERNAL LINKS NEEDED) -->
+    <div class="celebration-banner">
+      <div class="anim-card">
+        <div class="anim-emoji">🎈🎉✨</div>
+        <div class="anim-title">Happy Birthday!</div>
+        <div class="anim-sub">To My Favorite Person ❤️</div>
+      </div>
+      <div class="anim-card">
+        <div class="anim-emoji" style="animation-delay: 0.5s;">🎂💖👑</div>
+        <div class="anim-title">Make A Wish</div>
+        <div class="anim-sub">It's Your Special Day! ✨</div>
+      </div>
+    </div>
+
+    <!-- POLAROID GALLERY -->
+    <h2 class="section-title">My Favorite Memories With You 📸</h2>
+    <p class="instruction">(Tap on each photo to reveal! ✨)</p>
+
+    <div class="gallery">
+      <!-- Polaroid 1 -->
+      <div class="polaroid" onclick="revealPhoto(this)">
+        <div class="polaroid-img-wrapper">
+          <img src="photo1.jpg" alt="Smidha 1">
+          <div class="tap-overlay">Tap to Reveal ❤️</div>
+        </div>
+        <div class="caption">Beautiful You ✨</div>
+      </div>
+
+      <!-- Polaroid 2 -->
+      <div class="polaroid" onclick="revealPhoto(this)">
+        <div class="polaroid-img-wrapper">
+          <img src="photo2.jpg" alt="Smidha 2">
+          <div class="tap-overlay">Tap to Reveal ❤️</div>
+        </div>
+        <div class="caption">My Favorite Smile 😊</div>
+      </div>
+
+      <!-- Polaroid 3 -->
+      <div class="polaroid" onclick="revealPhoto(this)">
+        <div class="polaroid-img-wrapper">
+          <img src="photo3.jpg" alt="Smidha 3">
+          <div class="tap-overlay">Tap to Reveal ❤️</div>
+        </div>
+        <div class="caption">Forever & Always 💕</div>
+      </div>
+
+      <!-- Polaroid 4 -->
+      <div class="polaroid" onclick="revealPhoto(this)">
+        <div class="polaroid-img-wrapper">
+          <img src="photo4.jpg" alt="Smidha 4">
+          <div class="tap-overlay">Tap to Reveal ❤️</div>
+        </div>
+        <div class="caption">Cutest Girl Ever 🌸</div>
+      </div>
+
+      <!-- Polaroid 5 -->
+      <div class="polaroid" onclick="revealPhoto(this)">
+        <div class="polaroid-img-wrapper">
+          <img src="photo5.jpg" alt="Smidha 5">
+          <div class="tap-overlay">Tap to Reveal ❤️</div>
+        </div>
+        <div class="caption">Happy Birthday! 🎂</div>
+      </div>
+
+      <!-- 6th Card: Blow the Candles -->
+      <div class="polaroid cake-card">
+        <div class="cake-container">
+          <div id="timer-display">Make a Wish! ✨</div>
+          
+          <!-- Pure CSS Cake & 4 Candles -->
+          <div class="cake" id="birthday-cake">
+            <div class="candles-group">
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+              <div class="candle"><div class="flame"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="caption">
+          <button id="blow-btn" class="blow-btn" onclick="startBlowoutTimer()">
+            Blow the Candles 🎂
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Reveals the Polaroid image when tapped
+    function revealPhoto(element) {
+      element.classList.add('revealed');
+    }
+
+    // Fallback for mobile browsers that block instant audio autoplay
+    document.body.addEventListener('click', () => {
+      const audio = document.getElementById('bg-music');
+      if (audio.paused) {
+        audio.play();
+      }
+    }, { once: true });
+
+    // 4-Second Timer, Candle Blowout & Auto-Redirect
+    function startBlowoutTimer() {
+      const btn = document.getElementById('blow-btn');
+      const timerDisplay = document.getElementById('timer-display');
+      const cake = document.getElementById('birthday-cake');
+      const bgMusic = document.getElementById('bg-music');
+      const hbdSong = document.getElementById('hbd-song');
+
+      let timeLeft = 4;
+      btn.disabled = true;
+      btn.textContent = "Blowing...";
+      timerDisplay.textContent = `Blowing in ${timeLeft}... 💨`;
+
+      const countdown = setInterval(() => {
+        timeLeft--;
+        if (timeLeft > 0) {
+          timerDisplay.textContent = `Blowing in ${timeLeft}... 💨`;
+        } else {
+          clearInterval(countdown);
+          
+          // Extinguish candles
+          cake.classList.add('blown-out');
+          timerDisplay.textContent = "Yay! Happy Birthday Smidha! 🎉❤️";
+          btn.textContent = "Candles Blown! 🕯️";
+
+          // Pause background music and play Happy Birthday song
+          if (!bgMusic.paused) {
+            bgMusic.pause();
+          }
+          hbdSong.play();
+
+          // Automatically redirect to love_loop.html after 3.5 seconds
+          setTimeout(() => {
+            window.location.href = 'love_loop.html';
+          }, 3500);
+        }
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
